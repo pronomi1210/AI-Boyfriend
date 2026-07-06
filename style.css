@@ -1,0 +1,180 @@
+/* ===== AI Boyfriend — visual theme & animations ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+}
+
+/* ---------- App background ---------- */
+.stApp {
+    background: linear-gradient(160deg, #2b0a3d 0%, #4a1259 35%, #7b1e5e 65%, #b0356b 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Soft glow overlay */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 10%, rgba(255,182,213,0.18), transparent 40%),
+                radial-gradient(circle at 80% 85%, rgba(255,140,190,0.15), transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- Floating hearts background ---------- */
+#heart-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -10%;
+    font-size: 22px;
+    opacity: 0.55;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 120, 170, 0.5));
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+
+/* ---------- Header / hero card ---------- */
+.bf-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    animation: fadeSlideIn 0.6s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.bf-hero img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd6e8, #ff9ec7);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35), 0 0 22px rgba(255,120,180,0.55);
+    animation: breathe 3.2s ease-in-out infinite;
+}
+
+.bf-hero .bf-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.bf-hero .bf-status {
+    font-size: 13px;
+    color: #ffd8ec;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    animation: pulseDot 1.6s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ---------- Chat bubbles ---------- */
+[data-testid="stChatMessage"] {
+    animation: fadeSlideIn 0.45s ease;
+    border-radius: 20px !important;
+    padding: 4px 6px;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Mood sticker badge ---------- */
+.mood-sticker {
+    display: inline-block;
+    font-size: 26px;
+    margin-left: 6px;
+    animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1);
+    transform-origin: center;
+}
+
+@keyframes popIn {
+    0%   { transform: scale(0) rotate(-25deg); opacity: 0; }
+    60%  { transform: scale(1.25) rotate(8deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ---------- Typing indicator ---------- */
+.typing-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 4px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffb6d9;
+    animation: bounceDot 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bounceDot {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+    40% { transform: translateY(-7px); opacity: 1; }
+}
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #2b0a3d, #4a1259);
+}
+
+section[data-testid="stSidebar"] * {
+    color: #ffe6f2 !important;
+}
+
+/* ---------- Chat input ---------- */
+[data-testid="stChatInput"] textarea {
+    border-radius: 18px !important;
+}
